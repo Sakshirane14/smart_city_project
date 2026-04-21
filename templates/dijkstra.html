@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block title %}Dijkstra — Route Planning | Smart City{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-inner">
+    <h1>🗺️ Shortest Route from One Smart City Location to Other Locations</h1>
+    <p class="subtitle">Emergency route planning from a priority dispatch center</p>
+  </div>
+</div>
+
+<div class="algo-layout">
+  <!-- ══════════ LEFT PANEL ══════════ -->
+  <aside class="algo-left-panel">
+
+    <div class="project-use-box">
+      <div class="box-label">🏙️ Use in Our Project</div>
+      <p>Finds the shortest route from a central control station (like a Hospital or Fire Station) to every location in the city. Used for real-time dispatch of emergency vehicles.</p>
+    </div>
+
+    <div class="panel-card theory-block">
+      <h4>Theory</h4>
+      <p>Dijkstra's algorithm uses a min-heap (priority queue) to greedily expand the nearest unvisited node:</p>
+      <ul>
+        <li>Initialize source distance = 0, all others = ∞</li>
+        <li>Extract minimum distance node from heap</li>
+        <li>Relax all unvisited neighbors</li>
+        <li>Repeat until all nodes visited</li>
+        <li>Works only with non-negative edge weights</li>
+      </ul>
+    </div>
+
+    <div class="panel-card">
+      <h4 style="font-size:0.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:10px;">Complexity</h4>
+      <div class="complexity-badges">
+        <span class="complexity-badge">⏱ Time: O((V+E) log V)</span>
+        <span class="complexity-badge space-badge">💾 Space: O(V+E)</span>
+      </div>
+    </div>
+
+    <!-- Distance Table -->
+    <div class="panel-card hidden" id="d-dist-panel">
+      <h4 style="font-size:0.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:10px;">Shortest Distances</h4>
+      <table class="dist-table" id="d-dist-table">
+        <thead><tr><th>Node</th><th>Distance</th><th>Path</th></tr></thead>
+        <tbody id="d-dist-tbody"></tbody>
+      </table>
+    </div>
+
+  </aside>
+
+  <!-- ══════════ RIGHT PANEL ══════════ -->
+  <div class="algo-right-panel">
+
+    <div class="input-section">
+      <div class="section-title">⚙️ Graph Configuration</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label" for="d-nodes">Number of Nodes (2–10)</label>
+          <input id="d-nodes" class="form-input" type="number" min="2" max="10" value="5" />
+          <span class="field-error" id="err-d-nodes"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="d-source">Starting Location</label>
+          <select id="d-source" class="form-input">
+            <option value="0">Hospital</option>
+            <option value="1">Market</option>
+            <option value="2">School</option>
+            <option value="3">Fire Station</option>
+            <option value="4">Residence</option>
+            <option value="5">Garbage Center</option>
+            <option value="6">Police St.</option>
+            <option value="7">Depot</option>
+            <option value="8">Power Plant</option>
+            <option value="9">Water Dept.</option>
+          </select>
+          <span class="field-error" id="err-d-source"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-section">
+      <div class="section-title">🔗 Edges (From | To | Weight)</div>
+      <div class="dynamic-table-wrap">
+        <table class="dynamic-table" id="d-edges-table">
+          <thead>
+            <tr><th>From</th><th>To</th><th>Weight</th><th></th></tr>
+          </thead>
+          <tbody id="d-edges-body"></tbody>
+        </table>
+      </div>
+      <div class="form-actions" style="margin-top:8px;">
+        <button class="btn btn-ghost btn-sm" id="btn-d-add">+ Add Edge</button>
+        <button class="btn btn-ghost btn-sm" id="btn-d-sample">Load Sample Data</button>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary-glow" id="btn-d-run">⚡ Find Shortest Paths</button>
+      <button class="btn btn-outline btn-sm" id="btn-d-play" disabled>▶ Animate Route</button>
+    </div>
+    <div id="d-alert" class="alert hidden" style="margin-top:6px;"></div>
+
+    <!-- Graph Visual -->
+    <div class="input-section">
+      <div class="section-title">🌐 City Route Graph</div>
+      <div class="visual-container" id="d-visual" style="min-height:750px;">
+        <div class="visual-placeholder">
+          <div class="ph-icon">🗺️</div>
+          <span>Run algorithm to see animated route graph</span>
+        </div>
+      </div>
+      <div class="anim-controls" style="margin-top:8px;">
+        <span class="speed-label">Speed:</span>
+        <input type="range" class="speed-slider" id="d-speed" min="1" max="3" value="2" />
+        <span style="font-size:0.78rem;color:var(--text-muted);" id="d-speed-label">Medium</span>
+      </div>
+    </div>
+
+    <div class="result-area hidden" id="d-results"></div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dijkstra.js') }}"></script>
+{% endblock %}

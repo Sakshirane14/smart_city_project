@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% block title %}Karatsuba — Budget Estimation | Smart City{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-inner">
+    <h1>💰 Karatsuba Algorithm</h1>
+    <p class="subtitle">Smart City Budget Estimation — Fast Large-Integer Multiplication</p>
+  </div>
+</div>
+
+<div class="algo-layout">
+  <!-- ══════════ LEFT PANEL ══════════ -->
+  <aside class="algo-left-panel">
+
+    <!-- Use in Our Project -->
+    <div class="project-use-box">
+      <div class="box-label">🏙️ Use in Our Project</div>
+      <p>Used for computing large-scale smart city budgets. Multiplies massive numbers like sensor deployment count × installation cost, or water supply units × unit cost, far more efficiently than standard O(n²) multiplication.</p>
+    </div>
+
+    <!-- Theory -->
+    <div class="panel-card theory-block">
+      <h4>Theory</h4>
+      <p>Karatsuba (1960) is a divide-and-conquer algorithm that reduces the number of digit multiplications from 4 to 3 per recursion level. Given two n-digit numbers X and Y:</p>
+      <ul>
+        <li>Split X → X_high, X_low and Y → Y_high, Y_low at the midpoint</li>
+        <li>Compute Z2 = X_high × Y_high</li>
+        <li>Compute Z0 = X_low × Y_low</li>
+        <li>Compute Z1 = (X_high+X_low) × (Y_high+Y_low)</li>
+        <li>Result = Z2·B² + (Z1−Z2−Z0)·B + Z0</li>
+      </ul>
+    </div>
+
+    <!-- Complexities -->
+    <div class="panel-card">
+      <h4 style="font-size:0.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:10px;">Complexity</h4>
+      <div class="complexity-badges">
+        <span class="complexity-badge">⏱ Time: O(n^1.585)</span>
+        <span class="complexity-badge space-badge">💾 Space: O(n)</span>
+      </div>
+      <p style="font-size:0.8rem;color:var(--text-muted);margin-top:10px;">vs standard multiplication O(n²) — asymptotically 36× faster for 1000-digit numbers.</p>
+    </div>
+
+  </aside>
+
+  <!-- ══════════ RIGHT PANEL ══════════ -->
+  <div class="algo-right-panel">
+
+    <!-- Input Form -->
+    <div class="input-section">
+      <div class="section-title">📋 Budget Input</div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label" for="k-water-units">Water Supply Units</label>
+          <input id="k-water-units" class="form-input" type="number" placeholder="e.g. 12345" min="0" value="12345" />
+          <span class="field-error" id="err-water-units"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="k-water-cost">Cost per Water Unit (₹)</label>
+          <input id="k-water-cost" class="form-input" type="number" placeholder="e.g. 6789" min="0" value="6789" />
+          <span class="field-error" id="err-water-cost"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="k-elec-units">Electricity Units (kWh)</label>
+          <input id="k-elec-units" class="form-input" type="number" placeholder="e.g. 98765" min="0" value="98765" />
+          <span class="field-error" id="err-elec-units"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="k-elec-tariff">Tariff Factor (₹/kWh)</label>
+          <input id="k-elec-tariff" class="form-input" type="number" placeholder="e.g. 432" min="0" value="432" />
+          <span class="field-error" id="err-elec-tariff"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="k-sensor-count">Smart Sensor Count</label>
+          <input id="k-sensor-count" class="form-input" type="number" placeholder="e.g. 5000" min="0" value="5000" />
+          <span class="field-error" id="err-sensor-count"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="k-sensor-cost">Installation Cost / Sensor (₹)</label>
+          <input id="k-sensor-cost" class="form-input" type="number" placeholder="e.g. 2500" min="0" value="2500" />
+          <span class="field-error" id="err-sensor-cost"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="k-kit-count">Emergency Kit Count</label>
+          <input id="k-kit-count" class="form-input" type="number" placeholder="e.g. 3000" min="0" value="3000" />
+          <span class="field-error" id="err-kit-count"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="k-kit-cost">Cost per Emergency Kit (₹)</label>
+          <input id="k-kit-cost" class="form-input" type="number" placeholder="e.g. 1500" min="0" value="1500" />
+          <span class="field-error" id="err-kit-cost"></span>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn btn-primary-glow" id="btn-k-run">⚡ Calculate Budget</button>
+        <button class="btn btn-ghost btn-sm" id="btn-k-sample">Load Sample Data</button>
+      </div>
+      <div id="k-alert" class="alert hidden" style="margin-top:10px;"></div>
+    </div>
+
+    <!-- Results -->
+    <div class="result-area hidden" id="k-results"></div>
+
+
+
+  </div><!-- /right panel -->
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/karatsuba.js') }}"></script>
+{% endblock %}

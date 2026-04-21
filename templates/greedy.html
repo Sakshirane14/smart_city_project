@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Greedy Knapsack — Emergency Loading | Smart City{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="page-header-inner">
+    <h1>🚑 Emergency Resource Selection</h1>
+    <p class="subtitle">Smart City Vehicle Load Optimization</p>
+  </div>
+</div>
+
+<div class="algo-layout">
+  <!-- ══════════ LEFT PANEL ══════════ -->
+  <aside class="algo-left-panel">
+
+    <div class="project-use-box">
+      <div class="box-label">🏙️ Use in Our Project</div>
+      <p>Used to optimally load emergency response vehicles. Selects the best combination of supplies — food, medicine, water, tools — that maximizes benefit without exceeding the vehicle's weight capacity.</p>
+    </div>
+
+    <div class="panel-card theory-block">
+      <h4>Concept</h4>
+      <p>In emergency scenarios, vehicles have limited weight capacity. We prioritize items based on their essential value:</p>
+      <ul>
+        <li>Evaluate each item's emergency value against its weight.</li>
+        <li>Sort items from highest priority to lowest.</li>
+        <li>Load items until the vehicle reaches maximum capacity.</li>
+        <li>Load partial amounts (e.g., half a water tank) if full items won't fit.</li>
+      </ul>
+    </div>
+
+    <div class="panel-card">
+      <h4 style="font-size:0.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:10px;">Complexity</h4>
+      <div class="complexity-badges">
+        <span class="complexity-badge">⏱ Time: O(n log n)</span>
+        <span class="complexity-badge space-badge">💾 Space: O(n)</span>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- ══════════ RIGHT PANEL ══════════ -->
+  <div class="algo-right-panel">
+
+    <!-- Capacity + Add Items -->
+    <div class="input-section">
+      <div class="section-title">🚛 Vehicle Capacity</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="form-label" for="g-capacity">Vehicle Capacity (kg)</label>
+          <input id="g-capacity" class="form-input" type="number" placeholder="e.g. 50" min="1" value="50" />
+          <span class="field-error" id="err-g-capacity"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="input-section">
+      <div class="section-title">📦 Supply Items</div>
+
+      <div class="dynamic-table-wrap">
+        <table class="dynamic-table" id="g-items-table">
+          <thead>
+            <tr>
+              <th>Item Name</th>
+              <th>Weight (kg)</th>
+              <th>Benefit / Value</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="g-items-body">
+            <!-- Rows added dynamically -->
+          </tbody>
+        </table>
+      </div>
+      <div class="form-actions" style="margin-top:8px;">
+        <button class="btn btn-ghost btn-sm" id="btn-g-add">+ Add Item</button>
+        <button class="btn btn-ghost btn-sm" id="btn-g-sample">Load Sample Data</button>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary-glow" id="btn-g-run">⚡ Optimize Load</button>
+      <button class="btn btn-outline btn-sm" id="btn-g-play" disabled>▶ Play Animation</button>
+    </div>
+    <div id="g-alert" class="alert hidden" style="margin-top:6px;"></div>
+
+    <!-- Capacity Bar -->
+    <div class="capacity-bar-wrap hidden" id="g-cap-bar">
+      <div class="capacity-bar-label">
+        <span>🚑 Vehicle Load</span>
+        <span id="g-cap-text">0 / 0 kg</span>
+      </div>
+      <div class="capacity-bar-track">
+        <div class="capacity-bar-fill" id="g-cap-fill"></div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row hidden" id="g-stats">
+      <div class="stat-tile"><div class="stat-val" id="g-stat-weight">—</div><div class="stat-label">Total Weight</div></div>
+      <div class="stat-tile amber"><div class="stat-val" id="g-stat-value">—</div><div class="stat-label">Total Benefit</div></div>
+      <div class="stat-tile green"><div class="stat-val" id="g-stat-items">—</div><div class="stat-label">Items Selected</div></div>
+    </div>
+
+    <!-- Animation Visual -->
+    <div class="input-section">
+      <div class="section-title">🎬 Selection Animation</div>
+      <div class="visual-container" id="g-visual" style="min-height:320px;">
+        <div class="visual-placeholder">
+          <div class="ph-icon">📦</div>
+          <span>Run optimization to see item selection animation</span>
+        </div>
+      </div>
+      <div class="anim-controls" style="margin-top:8px;">
+        <span class="speed-label">Speed:</span>
+        <input type="range" class="speed-slider" id="g-speed" min="1" max="3" value="2" />
+        <span style="font-size:0.78rem;color:var(--text-muted);" id="g-speed-label">Medium</span>
+      </div>
+    </div>
+
+    <!-- Result Area -->
+    <div class="result-area hidden" id="g-results"></div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/greedy.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Smart City Resource Allocation System — Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-eyebrow">🏙️ DAA Mini Project — 2024–25</div>
+  <h1 class="hero-title">Smart City Resource<br>Allocation System</h1>
+  <p class="hero-subtitle">A DAA Mini Project — Algorithms Powering the City of Tomorrow</p>
+  <p class="hero-desc">
+    Explore 6 powerful algorithms applied to real smart-city scenarios — from budget estimation
+    and route planning to sensor placement and optimal scheduling. Each module features
+    live visualizations and step-by-step animations.
+  </p>
+  <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+    <a href="#modules" class="btn btn-primary-glow">Explore Modules ↓</a>
+  </div>
+
+  <!-- Stat badges -->
+  <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:2.5rem;">
+    <div style="background:rgba(0,212,255,0.07);border:1px solid rgba(0,212,255,0.2);border-radius:10px;padding:10px 20px;text-align:center;">
+      <div style="font-size:1.4rem;font-weight:700;color:#00d4ff;font-family:'JetBrains Mono',monospace;">6</div>
+      <div style="font-size:0.72rem;color:#64748b;text-transform:uppercase;letter-spacing:.08em;">Algorithms</div>
+    </div>
+
+    <div style="background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.2);border-radius:10px;padding:10px 20px;text-align:center;">
+      <div style="font-size:1.4rem;font-weight:700;color:#10b981;font-family:'JetBrains Mono',monospace;">Flask</div>
+      <div style="font-size:0.72rem;color:#64748b;text-transform:uppercase;letter-spacing:.08em;">Backend</div>
+    </div>
+  </div>
+</section>
+
+<!-- Algorithm Modules Grid -->
+<section id="modules" style="padding:0 2rem 3rem;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="text-align:center;margin-bottom:2rem;">
+      <h2 style="font-size:1.6rem;font-weight:700;color:#e2e8f0;">Algorithm Modules</h2>
+      <p style="color:#64748b;font-size:0.9rem;margin-top:6px;">Click any module to open the interactive visualization</p>
+    </div>
+
+    <div class="cards-grid">
+
+      <!-- 1. Karatsuba -->
+      <div class="algo-card fade-in-up" style="animation-delay:0s;">
+        <div class="card-icon">💰</div>
+        <div class="card-number">MODULE 01</div>
+        <div class="card-title">Karatsuba Algorithm</div>
+        <div class="card-purpose">Fast Large-Integer Multiplication</div>
+        <div class="card-use">City budget estimation — computes sensor × cost, water × tariff, and more at scale.</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem;">
+          <span class="complexity-badge">O(n^1.585)</span>
+          <span class="complexity-badge space-badge">O(n)</span>
+        </div>
+        <a href="{{ url_for('karatsuba_page') }}" class="btn-open">Open Module →</a>
+      </div>
+
+      <!-- 2. Greedy Knapsack -->
+      <div class="algo-card fade-in-up" style="animation-delay:0.07s;">
+        <div class="card-icon">🚑</div>
+        <div class="card-number">MODULE 02</div>
+        <div class="card-title">Greedy Knapsack</div>
+        <div class="card-purpose">Fractional Resource Selection</div>
+        <div class="card-use">Optimally loads emergency vehicles with supplies — food, medicine, water — within weight limit.</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem;">
+          <span class="complexity-badge">O(n log n)</span>
+          <span class="complexity-badge space-badge">O(n)</span>
+        </div>
+        <a href="{{ url_for('greedy_page') }}" class="btn-open">Open Module →</a>
+      </div>
+
+      <!-- 3. Dijkstra -->
+      <div class="algo-card fade-in-up" style="animation-delay:0.14s;">
+        <div class="card-icon">🗺️</div>
+        <div class="card-number">MODULE 03</div>
+        <div class="card-title">Dijkstra's Algorithm</div>
+        <div class="card-purpose">Single-Source Shortest Path</div>
+        <div class="card-use">Real-time ambulance and fire truck dispatch — finds shortest route from control station to every city zone.</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem;">
+          <span class="complexity-badge">O((V+E) log V)</span>
+          <span class="complexity-badge space-badge">O(V+E)</span>
+        </div>
+        <a href="{{ url_for('dijkstra_page') }}" class="btn-open">Open Module →</a>
+      </div>
+
+      <!-- 4. Floyd-Warshall -->
+      <div class="algo-card fade-in-up" style="animation-delay:0.21s;">
+        <div class="card-icon">🌐</div>
+        <div class="card-number">MODULE 04</div>
+        <div class="card-title">Floyd-Warshall</div>
+        <div class="card-purpose">All-Pairs Shortest Path</div>
+        <div class="card-use">City-wide road network analysis — computes best routes between any two zones simultaneously.</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem;">
+          <span class="complexity-badge">O(V³)</span>
+          <span class="complexity-badge space-badge">O(V²)</span>
+        </div>
+        <a href="{{ url_for('floyd_page') }}" class="btn-open">Open Module →</a>
+      </div>
+
+      <!-- 5. Branch & Bound TSP -->
+      <div class="algo-card fade-in-up" style="animation-delay:0.28s;">
+        <div class="card-icon">🚛</div>
+        <div class="card-number">MODULE 05</div>
+        <div class="card-title">Branch &amp; Bound (TSP)</div>
+        <div class="card-purpose">Optimal Multi-Stop Routing</div>
+        <div class="card-use">Plans optimal routes for garbage trucks and patrol cars visiting multiple zones and returning to depot.</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem;">
+          <span class="complexity-badge">O(n!) pruned</span>
+          <span class="complexity-badge space-badge">O(n²)</span>
+        </div>
+        <a href="{{ url_for('bnb_page') }}" class="btn-open">Open Module →</a>
+      </div>
+
+      <!-- 6. N-Queens Backtracking -->
+      <div class="algo-card fade-in-up" style="animation-delay:0.35s;">
+        <div class="card-icon">📡</div>
+        <div class="card-number">MODULE 06</div>
+        <div class="card-title">Backtracking (N-Queens)</div>
+        <div class="card-purpose">Conflict-Free Placement</div>
+        <div class="card-use">Places 5G towers and surveillance cameras in a city grid with no signal interference between any two devices.</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem;">
+          <span class="complexity-badge">O(N!)</span>
+          <span class="complexity-badge space-badge">O(N)</span>
+        </div>
+        <a href="{{ url_for('backtracking_page') }}" class="btn-open">Open Module →</a>
+      </div>
+
+    </div><!-- /cards-grid -->
+  </div>
+</section>
+{% endblock %}

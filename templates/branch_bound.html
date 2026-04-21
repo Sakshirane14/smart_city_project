@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Branch &amp; Bound — Optimal Allocation{% endblock %}
+
+{% block content %}
+<div class="page-header bb-header">
+  <div class="page-header-inner">
+    <span class="page-icon">📦</span>
+    <div>
+      <div class="algo-tag">Branch &amp; Bound</div>
+      <h1>Optimal Resource Allocator</h1>
+      <p>Uses <b>Branch and Bound</b> — solves the 0/1 Knapsack problem exactly using FIFO (BFS) or LIFO (DFS) search with upper-bound pruning.</p>
+    </div>
+  </div>
+</div>
+
+<div class="algo-layout">
+  <aside class="theory-panel">
+    <h3>📖 Theory</h3>
+    <p>Branch and Bound explores the solution space as a tree. Each node represents an include/exclude decision. Branches are pruned when their upper bound cannot beat the current best solution.</p>
+    <div class="formula-box">Upper Bound = current profit + greedy fractional estimate of remaining items</div>
+    <h4>Strategies</h4>
+    <ul>
+      <li><b>FIFO (BFS):</b> Queue — explores level by level</li>
+      <li><b>LIFO (DFS):</b> Stack — explores depth-first</li>
+    </ul>
+    <h4>Complexity</h4>
+    <p>O(2ⁿ) worst case, but heavily pruned in practice</p>
+    <div class="sample-box">
+      <b>Sample Input</b><br/>
+      Items: Generator(10,60), Medical(6,40), Purifier(8,50), Comm(5,35), Solar(15,90)<br/>
+      Capacity: 25
+    </div>
+  </aside>
+
+  <div class="form-panel">
+    <div class="dynamic-items-header">
+      <h3>Add Resources</h3>
+      <button type="button" class="btn-add" id="addItemBtn">+ Add Item</button>
+    </div>
+    <div id="itemsContainer"></div>
+
+    <div class="form-row mt-16">
+      <div class="form-group">
+        <label>Capacity</label>
+        <input type="number" id="capacity" placeholder="e.g. 25" min="1" step="0.1" required/>
+      </div>
+      <div class="form-group">
+        <label>Search Strategy</label>
+        <select id="strategy">
+          <option value="FIFO">FIFO (BFS — Queue)</option>
+          <option value="LIFO">LIFO (DFS — Stack)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-primary" id="calculateBtn">Find Optimal Allocation</button>
+      <button type="button" class="btn-reset" id="resetBtn">Reset</button>
+    </div>
+
+    <div id="alertBox" class="alert hidden"></div>
+
+    <div id="resultSection" class="result-section hidden">
+      <h3>✅ Optimal Selection</h3>
+      <div class="table-wrap">
+        <table class="result-table" id="resultTable">
+          <thead>
+            <tr><th>Resource</th><th>Weight</th><th>Profit</th></tr>
+          </thead>
+          <tbody id="resultBody"></tbody>
+        </table>
+      </div>
+      <div class="totals-row" id="totalsRow"></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/branch_bound.js') }}"></script>{% endblock %}
